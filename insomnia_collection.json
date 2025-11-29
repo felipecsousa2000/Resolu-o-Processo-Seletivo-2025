@@ -1,0 +1,310 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-11-28T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_ecommerce",
+      "_type": "workspace",
+      "name": "E-commerce Whitelabel API",
+      "description": "API para processo seletivo - E-commerce Whitelabel com NestJS",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "token": "",
+        "host_localhost": "localhost:3000",
+        "host_devnology": "devnology.com:3000",
+        "host_in8": "in8.com:3000"
+      },
+      "parentId": "wrk_ecommerce"
+    },
+    {
+      "_id": "req_login_localhost",
+      "_type": "request",
+      "name": "Login - Localhost",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Host",
+          "value": "{{ _.host_localhost }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+      },
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_login_devnology",
+      "_type": "request",
+      "name": "Login - Devnology",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Host",
+          "value": "{{ _.host_devnology }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"devnology_user\",\n  \"password\": \"password123\"\n}"
+      },
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_login_in8",
+      "_type": "request",
+      "name": "Login - In8",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Host",
+          "value": "{{ _.host_in8 }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"in8_user\",\n  \"password\": \"password123\"\n}"
+      },
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "name": "Register User",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/register",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"novo_usuario\",\n  \"password\": \"senha123\",\n  \"client_id\": 1\n}"
+      },
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_get_client_config",
+      "_type": "request",
+      "name": "Get Client Config",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clients/config",
+      "parameters": [
+        {
+          "name": "domain",
+          "value": "localhost"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parentId": "fld_clients"
+    },
+    {
+      "_id": "req_get_client_by_domain",
+      "_type": "request",
+      "name": "Get Client by Domain",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clients/domain/localhost",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parentId": "fld_clients"
+    },
+    {
+      "_id": "req_get_client_by_id",
+      "_type": "request",
+      "name": "Get Client by ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clients/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parentId": "fld_clients"
+    },
+    {
+      "_id": "req_get_all_clients",
+      "_type": "request",
+      "name": "Get All Clients",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clients",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parentId": "fld_clients"
+    },
+    {
+      "_id": "req_get_products",
+      "_type": "request",
+      "name": "Get Products",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Host",
+          "value": "{{ _.host_localhost }}"
+        }
+      ],
+      "parentId": "fld_products"
+    },
+    {
+      "_id": "req_get_products_search",
+      "_type": "request",
+      "name": "Get Products with Search",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products",
+      "parameters": [
+        {
+          "name": "search",
+          "value": "steel"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Host",
+          "value": "{{ _.host_localhost }}"
+        }
+      ],
+      "parentId": "fld_products"
+    },
+    {
+      "_id": "req_get_products_paginated",
+      "_type": "request",
+      "name": "Get Products Paginated",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products",
+      "parameters": [
+        {
+          "name": "page",
+          "value": "2"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Host",
+          "value": "{{ _.host_localhost }}"
+        }
+      ],
+      "parentId": "fld_products"
+    },
+    {
+      "_id": "req_get_product_by_id",
+      "_type": "request",
+      "name": "Get Product by ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products/1",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Host",
+          "value": "{{ _.host_localhost }}"
+        }
+      ],
+      "parentId": "fld_products"
+    },
+    {
+      "_id": "req_get_providers",
+      "_type": "request",
+      "name": "Get All Providers",
+      "method": "GET",
+      "url": "{{ _.base_url }}/providers",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parentId": "fld_providers"
+    },
+    {
+      "_id": "req_get_provider_by_id",
+      "_type": "request",
+      "name": "Get Provider by ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/providers/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parentId": "fld_providers"
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "name": "1. Authentication",
+      "parentId": "wrk_ecommerce"
+    },
+    {
+      "_id": "fld_clients",
+      "_type": "request_group",
+      "name": "2. Clients",
+      "parentId": "wrk_ecommerce"
+    },
+    {
+      "_id": "fld_products",
+      "_type": "request_group",
+      "name": "3. Products (Auth Required)",
+      "parentId": "wrk_ecommerce"
+    },
+    {
+      "_id": "fld_providers",
+      "_type": "request_group",
+      "name": "4. Providers",
+      "parentId": "wrk_ecommerce"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+### Teste de Login - Devnology
+POST http://localhost:3000/auth/login
+Host: devnology.com:3000
+Content-Type: application/json
+
+{
+  "username": "devnology_user",
+  "password": "password123"
+}
+
+### Teste de Login - In8
+POST http://localhost:3000/auth/login
+Host: in8.com:3000
+Content-Type: application/json
+
+{
+  "username": "in8_user",
+  "password": "password123"
+}
+
+### Teste de Buscar Clientes
+GET http://localhost:3000/clients/domain/devnology.com
+Host: devnology.com:3000
+
+### Teste de Buscar Produtos (Devnology )
+GET http://localhost:3000/products?search=&page=1
+Host: devnology.com:3000
+Authorization: Bearer SEU_TOKEN_AQUI
+
+### Teste de Buscar Produtos (In8 )
+GET http://localhost:3000/products?search=&page=1
+Host: in8.com:3000
+Authorization: Bearer SEU_TOKEN_AQUI
